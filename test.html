@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Firebase Connection Test</title>
+    <style>
+      body { font-family: sans-serif; background-color: #111827; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+      div { background-color: #1f2937; padding: 2rem; border-radius: 8px; text-align: center; }
+      h1 { margin-top: 0; }
+      .success { color: #4ade80; }
+      .fail { color: #f87171; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Testing Firebase Connection...</h1>
+      <p>Check the console (F12) for detailed messages.</p>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+      // --- IMPORTANT ---
+      // PASTE YOUR FIREBASE CONFIG OBJECT HERE
+      const firebaseConfig = {
+        apiKey: "AIzaSyCmc9cQcBudOtfq-bq8wXTocDWcW0eJ7H0",
+        authDomain: "my-ai-tutor-app.firebaseapp.com",
+        projectId: "my-ai-tutor-app",
+        storageBucket: "my-ai-tutor-app.firebasestorage.app",
+        messagingSenderId: "407558690735",
+        appId: "1:407558690735:web:d6b3660fa931526689015a",
+        measurementId: "G-S3JSDJXK5Y"
+      };
+      // --- END OF PASTE AREA ---
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        console.log("Firebase App Initialized Successfully!");
+
+        signInAnonymously(auth)
+          .then((userCredential) => {
+            console.log("✅ SUCCESS! Signed in anonymously. User:", userCredential.user.uid);
+            document.body.innerHTML = '<div class="success"><h1>✅ Connection Successful!</h1><p>Firebase is working correctly from your browser.</p></div>';
+          })
+          .catch((error) => {
+            console.error("❌ FAILED: Anonymous sign-in failed.", error);
+            document.body.innerHTML = `<div class="fail"><h1>❌ Connection Failed</h1><p>Error: ${error.message}</p></div>`;
+          });
+
+      } catch (e) {
+        console.error("❌ FAILED: Firebase initialization failed.", e);
+        document.body.innerHTML = `<div class="fail"><h1>❌ Initialization Failed</h1><p>Error: ${e.message}</p></div>`;
+      }
+    </script>
+  </body>
+</html>
